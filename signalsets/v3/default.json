@@ -553,9 +553,12 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "02"}, "freq": 1,
   "signals": [
-    {"id": "MITSUBISHI_MPI_IAT", "path": "Engine", "fmt": {           "len": 8, "max": 120,   "min": -40,                 "add": -40, "unit": "celsius" }, "name": "Intake air temperature",     "suggestedMetric": "intakeAirTemperature"},
-    {"id": "MITSUBISHI_MPI_ECT", "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 215,   "min": -40,                 "add": -40, "unit": "celsius" }, "name": "Engine coolant temperature", "suggestedMetric": "engineCoolantTemperature"},
-    {"id": "MITSUBISHI_BP",      "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 49.17,             "mul": 0.19285,             "unit": "psi"     }, "name": "Boost pressure"}
+    {"id": "MITSUBISHI_MPI_IAT",         "path": "Engine", "fmt": {           "len": 8, "max": 120,   "min": -40,                 "add": -40, "unit": "celsius" }, "name": "Intake air temperature",        "suggestedMetric": "intakeAirTemperature"},
+    {"id": "MITSUBISHI_7E0_2102_B0_RAW", "path": "Engine", "fmt": {           "len": 8, "max": 255,                                           "unit": "scalar"  }, "name": "Engine block 2102 byte 0, raw"},
+    {"id": "MITSUBISHI_MPI_ECT",         "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 215,   "min": -40,                 "add": -40, "unit": "celsius" }, "name": "Engine coolant temperature",    "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "MITSUBISHI_7E0_2102_B1_RAW", "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 255,                                           "unit": "scalar"  }, "name": "Engine block 2102 byte 1, raw"},
+    {"id": "MITSUBISHI_BP",              "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 49.17,             "mul": 0.19285,             "unit": "psi"     }, "name": "Boost pressure"},
+    {"id": "MITSUBISHI_7E0_2102_B2_RAW", "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 255,                                           "unit": "scalar"  }, "name": "Engine block 2102 byte 2, raw"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "03"}, "freq": 1,
   "signals": [
@@ -604,17 +607,19 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "10"}, "freq": 5,
   "signals": [
-    {"id": "MITSUBISHI_EXH_GAS_T",      "path": "Engine", "fmt": {           "len": 8, "max": 255,                                                                 "unit": "scalar"     }, "name": "Exhaust gas temperature, raw byte"},
-    {"id": "MITSUBISHI_CAT_T",          "path": "Engine", "fmt": {"bix": 8,  "len": 8, "max": 1075, "min": -200, "mul": 5,           "add": -200, "nullmin": -200, "unit": "celsius"    }, "name": "Catalyst temperature"},
-    {"id": "MITSUBISHI_DPF_T",          "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 1075, "min": -200, "mul": 5,           "add": -200,                  "unit": "celsius"    }, "name": "Diesel particulate filter temperature"},
-    {"id": "MITSUBISHI_DPF_DIFF_P_7E0", "path": "Engine", "fmt": {"bix": 24, "len": 8, "max": 117,  "min": -10,            "div": 2, "add": -10,                   "unit": "kilopascal" }, "name": "Diesel particulate filter differential pressure"},
-    {"id": "MITSUBISHI_NTC_T",          "path": "Engine", "fmt": {"bix": 40, "len": 8, "max": 1075, "min": -200, "mul": 5,           "add": -200,                  "unit": "celsius"    }, "name": "Exhaust thermistor temperature"}
+    {"id": "MITSUBISHI_EXH_GAS_T",      "path": "Engine", "fmt": {           "len": 8,  "max": 255,                                                                          "unit": "scalar"     }, "name": "Exhaust gas temperature, raw byte"},
+    {"id": "MITSUBISHI_7E0_2110_RAW",   "path": "Engine", "fmt": {           "len": 40, "max": 1099511627775,                                                                "unit": "scalar"     }, "name": "Engine read 2110, raw"},
+    {"id": "MITSUBISHI_CAT_T",          "path": "Engine", "fmt": {"bix": 8,  "len": 8,  "max": 1075,          "min": -200, "mul": 5,           "add": -200, "nullmin": -200, "unit": "celsius"    }, "name": "Catalyst temperature"},
+    {"id": "MITSUBISHI_DPF_T",          "path": "Engine", "fmt": {"bix": 16, "len": 8,  "max": 1075,          "min": -200, "mul": 5,           "add": -200,                  "unit": "celsius"    }, "name": "Diesel particulate filter temperature"},
+    {"id": "MITSUBISHI_DPF_DIFF_P_7E0", "path": "Engine", "fmt": {"bix": 24, "len": 8,  "max": 117,           "min": -10,            "div": 2, "add": -10,                   "unit": "kilopascal" }, "name": "Diesel particulate filter differential pressure"},
+    {"id": "MITSUBISHI_NTC_T",          "path": "Engine", "fmt": {"bix": 40, "len": 8,  "max": 1075,          "min": -200, "mul": 5,           "add": -200,                  "unit": "celsius"    }, "name": "Exhaust thermistor temperature"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "11"}, "freq": 30,
   "signals": [
-    {"id": "MITSUBISHI_DPF_SOOT_1",            "path": "Trips",  "fmt": {"bix": 8,  "len": 8, "max": 2550,  "mul": 10,            "unit": "kilometers" }, "name": "Diesel particulate filter soot accumulation for distance 1"},
-    {"id": "MITSUBISHI_DPF_SOOT_SUM",          "path": "Engine", "fmt": {"bix": 16, "len": 8, "max": 12.75,            "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot load, summation method"},
-    {"id": "MITSUBISHI_DPF_SOOT_P_METHOD_G_L", "path": "Engine", "fmt": {"bix": 24, "len": 8, "max": 12.75,            "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot pressure method, g/l"}
+    {"id": "MITSUBISHI_7E0_2111_RAW",          "path": "Engine", "fmt": {           "len": 40, "max": 1099511627775,                       "unit": "scalar"     }, "name": "Engine read 2111, raw"},
+    {"id": "MITSUBISHI_DPF_SOOT_1",            "path": "Trips",  "fmt": {"bix": 8,  "len": 8,  "max": 2550,          "mul": 10,            "unit": "kilometers" }, "name": "Diesel particulate filter soot accumulation for distance 1"},
+    {"id": "MITSUBISHI_DPF_SOOT_SUM",          "path": "Engine", "fmt": {"bix": 16, "len": 8,  "max": 12.75,                    "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot load, summation method"},
+    {"id": "MITSUBISHI_DPF_SOOT_P_METHOD_G_L", "path": "Engine", "fmt": {"bix": 24, "len": 8,  "max": 12.75,                    "div": 20, "unit": "scalar"     }, "name": "Diesel particulate filter soot pressure method, g/l"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "12"}, "freq": 0.25,
   "signals": [
@@ -623,9 +628,10 @@
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "15"}, "freq": 30,
   "signals": [
-    {"id": "MITSUBISHI_DPF_ODO",     "path": "Trips",  "fmt": {           "len": 24, "max": 16777215,                                                       "unit": "kilometers" }, "name": "Diesel particulate filter odometer"},
-    {"id": "MITSUBISHI_DPF_SOOT",    "path": "Engine", "fmt": {"bix": 24, "len": 8,  "max": 255,                                                            "unit": "unknown"    }, "name": "Diesel particulate filter soot"},
-    {"id": "MITSUBISHI_DPF_MAX_T_1", "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 2150,     "min": -400, "mul": 10, "add": -400, "nullmin": -400, "unit": "celsius"    }, "name": "Diesel particulate filter, maximum temperature 1"}
+    {"id": "MITSUBISHI_DPF_ODO",      "path": "Trips",  "fmt": {           "len": 24, "max": 16777215,                                                            "unit": "kilometers" }, "name": "Diesel particulate filter odometer"},
+    {"id": "MITSUBISHI_7E0_2115_RAW", "path": "Engine", "fmt": {           "len": 40, "max": 1099511627775,                                                       "unit": "scalar"     }, "name": "Engine read 2115, raw"},
+    {"id": "MITSUBISHI_DPF_SOOT",     "path": "Engine", "fmt": {"bix": 24, "len": 8,  "max": 255,                                                                 "unit": "unknown"    }, "name": "Diesel particulate filter soot"},
+    {"id": "MITSUBISHI_DPF_MAX_T_1",  "path": "Engine", "fmt": {"bix": 32, "len": 8,  "max": 2150,          "min": -400, "mul": 10, "add": -400, "nullmin": -400, "unit": "celsius"    }, "name": "Diesel particulate filter, maximum temperature 1"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "1A"}, "freq": 1,
   "signals": [
@@ -725,7 +731,11 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "01"}, "freq": 1,
   "signals": [
-    {"id": "MITSUBISHI_PRIMARY_PRES_7E1_01", "path": "Transmission", "fmt": {"bix": 24, "len": 8, "max": 254, "min": -85.26, "mul": 1.332854, "add": -85.26, "unit": "psi" }, "name": "Primary pressure"}
+    {"id": "MITSUBISHI_AT_2101_B0_RAW",      "path": "Transmission", "fmt": {           "len": 8, "max": 255,                                                "unit": "scalar" }, "name": "Transmission block 2101 byte 0, raw"},
+    {"id": "MITSUBISHI_AT_2101_B1_RAW",      "path": "Transmission", "fmt": {"bix": 8,  "len": 8, "max": 255,                                                "unit": "scalar" }, "name": "Transmission block 2101 byte 1, raw"},
+    {"id": "MITSUBISHI_AT_2101_B2_RAW",      "path": "Transmission", "fmt": {"bix": 16, "len": 8, "max": 255,                                                "unit": "scalar" }, "name": "Transmission block 2101 byte 2, raw"},
+    {"id": "MITSUBISHI_PRIMARY_PRES_7E1_01", "path": "Transmission", "fmt": {"bix": 24, "len": 8, "max": 254, "min": -85.26, "mul": 1.332854, "add": -85.26, "unit": "psi"    }, "name": "Primary pressure"},
+    {"id": "MITSUBISHI_AT_2101_B3_RAW",      "path": "Transmission", "fmt": {"bix": 24, "len": 8, "max": 255,                                                "unit": "scalar" }, "name": "Transmission block 2101 byte 3, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "02"}, "freq": 0.25,
   "signals": [
@@ -736,50 +746,102 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "03"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_CVT_PRIMARY_VSS",       "path": "Transmission", "fmt": {            "len": 8, "max": 8096,  "min": -64,    "mul": 32,                   "add": -64,                "unit": "rpm"          }, "name": "Primary pulley speed"},
-    {"id": "MITSUBISHI_CVT_SECONDARY_VSS",     "path": "Transmission", "fmt": {"bix": 8,   "len": 8, "max": 16192, "min": -128,   "mul": 64,                   "add": -128,               "unit": "rpm"          }, "name": "Secondary pulley speed"},
-    {"id": "MITSUBISHI_AT_SLEEP_REVOLUTION",   "path": "Transmission", "fmt": {"bix": 16,  "len": 8, "max": 127,   "min": -128,                                             "sign": true, "unit": "rpm"          }, "name": "Sleep revolution"},
-    {"id": "MITSUBISHI_SLIP_AT_VSS",           "path": "Transmission", "fmt": {"bix": 24,  "len": 8, "max": 127,   "min": -128,                                             "sign": true, "unit": "rpm"          }, "name": "Slip speed"},
-    {"id": "MITSUBISHI_CURRENT_GEAR_AT_RATIO", "path": "Transmission", "fmt": {"bix": 32,  "len": 8, "max": 2.55,                                  "div": 100,                            "unit": "scalar"       }, "name": "Current gear ratio"},
-    {"id": "MITSUBISHI_AT_REAL_ENGINE_TORQUE", "path": "Transmission", "fmt": {"bix": 40,  "len": 8, "max": 812.8, "min": -819.2, "mul": 32,       "div": 5,                "sign": true, "unit": "newtonMeters" }, "name": "Real engine torque"},
-    {"id": "MITSUBISHI_AT_INPUT_TORQUE",       "path": "Transmission", "fmt": {"bix": 56,  "len": 8, "max": 812.8, "min": -819.2, "mul": 32,       "div": 5,                "sign": true, "unit": "newtonMeters" }, "name": "Input torque"},
-    {"id": "MITSUBISHI_AT_TORQUE_RATIO",       "path": "Transmission", "fmt": {"bix": 64,  "len": 8, "max": 3.98,                 "mul": 3.98,     "div": 255,                            "unit": "scalar"       }, "name": "Torque ratio"},
-    {"id": "MITSUBISHI_AT_ATF_T",              "path": "Transmission", "fmt": {"bix": 72,  "len": 8, "max": 200,   "min": -55,                                 "add": -55,                "unit": "celsius"      }, "name": "Transmission fluid temperature",        "suggestedMetric": "transmissionFluidTemperature"},
-    {"id": "MITSUBISHI_SECONDARY_PRES",        "path": "Transmission", "fmt": {"bix": 88,  "len": 8, "max": 924,                  "mul": 3.627392,                                        "unit": "psi"          }, "name": "Secondary pressure"},
-    {"id": "MITSUBISHI_PRIMARY_PRES",          "path": "Transmission", "fmt": {"bix": 96,  "len": 8, "max": 924,                  "mul": 3.627392,                                        "unit": "psi"          }, "name": "Primary pressure"},
-    {"id": "MITSUBISHI_CVT_T_RAW",             "path": "Transmission", "fmt": {"bix": 104, "len": 8, "max": 255,                                                                          "unit": "scalar"       }, "name": "Transmission temperature sensor count"}
+    {"id": "MITSUBISHI_CVT_PRIMARY_VSS",       "path": "Transmission", "fmt": {            "len": 8,  "max": 8096,  "min": -64,    "mul": 32,                   "add": -64,                "unit": "rpm"          }, "name": "Primary pulley speed"},
+    {"id": "MITSUBISHI_7E1_2103_RAW",          "path": "Transmission", "fmt": {            "len": 16, "max": 65535,                                                                        "unit": "scalar"       }, "name": "Transmission read 2103, raw"},
+    {"id": "MITSUBISHI_CVT_SECONDARY_VSS",     "path": "Transmission", "fmt": {"bix": 8,   "len": 8,  "max": 16192, "min": -128,   "mul": 64,                   "add": -128,               "unit": "rpm"          }, "name": "Secondary pulley speed"},
+    {"id": "MITSUBISHI_AT_SLEEP_REVOLUTION",   "path": "Transmission", "fmt": {"bix": 16,  "len": 8,  "max": 127,   "min": -128,                                             "sign": true, "unit": "rpm"          }, "name": "Sleep revolution"},
+    {"id": "MITSUBISHI_AT_2103_W1_RAW",        "path": "Transmission", "fmt": {"bix": 16,  "len": 16, "max": 65535,                                                                        "unit": "scalar"       }, "name": "Transmission block 2103 word 1, raw"},
+    {"id": "MITSUBISHI_SLIP_AT_VSS",           "path": "Transmission", "fmt": {"bix": 24,  "len": 8,  "max": 127,   "min": -128,                                             "sign": true, "unit": "rpm"          }, "name": "Slip speed"},
+    {"id": "MITSUBISHI_CURRENT_GEAR_AT_RATIO", "path": "Transmission", "fmt": {"bix": 32,  "len": 8,  "max": 2.55,                                  "div": 100,                            "unit": "scalar"       }, "name": "Current gear ratio"},
+    {"id": "MITSUBISHI_AT_2103_W2_RAW",        "path": "Transmission", "fmt": {"bix": 32,  "len": 16, "max": 65535,                                                                        "unit": "scalar"       }, "name": "Transmission block 2103 word 2, raw"},
+    {"id": "MITSUBISHI_AT_REAL_ENGINE_TORQUE", "path": "Transmission", "fmt": {"bix": 40,  "len": 8,  "max": 812.8, "min": -819.2, "mul": 32,       "div": 5,                "sign": true, "unit": "newtonMeters" }, "name": "Real engine torque"},
+    {"id": "MITSUBISHI_AT_2103_W3_RAW",        "path": "Transmission", "fmt": {"bix": 48,  "len": 16, "max": 65535,                                                                        "unit": "scalar"       }, "name": "Transmission block 2103 word 3, raw"},
+    {"id": "MITSUBISHI_AT_INPUT_TORQUE",       "path": "Transmission", "fmt": {"bix": 56,  "len": 8,  "max": 812.8, "min": -819.2, "mul": 32,       "div": 5,                "sign": true, "unit": "newtonMeters" }, "name": "Input torque"},
+    {"id": "MITSUBISHI_AT_TORQUE_RATIO",       "path": "Transmission", "fmt": {"bix": 64,  "len": 8,  "max": 3.98,                 "mul": 3.98,     "div": 255,                            "unit": "scalar"       }, "name": "Torque ratio"},
+    {"id": "MITSUBISHI_AT_2103_W4_RAW",        "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 65535,                                                                        "unit": "scalar"       }, "name": "Transmission block 2103 word 4, raw"},
+    {"id": "MITSUBISHI_AT_ATF_T",              "path": "Transmission", "fmt": {"bix": 72,  "len": 8,  "max": 200,   "min": -55,                                 "add": -55,                "unit": "celsius"      }, "name": "Transmission fluid temperature",        "suggestedMetric": "transmissionFluidTemperature"},
+    {"id": "MITSUBISHI_SECONDARY_PRES",        "path": "Transmission", "fmt": {"bix": 88,  "len": 8,  "max": 924,                  "mul": 3.627392,                                        "unit": "psi"          }, "name": "Secondary pressure"},
+    {"id": "MITSUBISHI_PRIMARY_PRES",          "path": "Transmission", "fmt": {"bix": 96,  "len": 8,  "max": 924,                  "mul": 3.627392,                                        "unit": "psi"          }, "name": "Primary pressure"},
+    {"id": "MITSUBISHI_CVT_T_RAW",             "path": "Transmission", "fmt": {"bix": 104, "len": 8,  "max": 255,                                                                          "unit": "scalar"       }, "name": "Transmission temperature sensor count"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "04"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_AT_CUR_GEAR",          "path": "Transmission", "fmt": {           "len": 8, "max": 255,                          "unit": "scalar"  }, "name": "Current gear"},
-    {"id": "MITSUBISHI_TARGET_GEAR_AT_RATIO", "path": "Transmission", "fmt": {"bix": 8,  "len": 8, "max": 2.55,             "div": 100, "unit": "scalar"  }, "name": "Target gear ratio"},
-    {"id": "MITSUBISHI_AT_LINE_PRES",         "path": "Transmission", "fmt": {"bix": 24, "len": 8, "max": 6.3,  "mul": 6.3, "div": 255, "unit": "unknown" }, "name": "Line pressure"}
+    {"id": "MITSUBISHI_AT_CUR_GEAR",          "path": "Transmission", "fmt": {           "len": 8,  "max": 255,                           "unit": "scalar"  }, "name": "Current gear"},
+    {"id": "MITSUBISHI_7E1_2104_RAW",         "path": "Transmission", "fmt": {           "len": 16, "max": 65535,                         "unit": "scalar"  }, "name": "Transmission read 2104, raw"},
+    {"id": "MITSUBISHI_TARGET_GEAR_AT_RATIO", "path": "Transmission", "fmt": {"bix": 8,  "len": 8,  "max": 2.55,              "div": 100, "unit": "scalar"  }, "name": "Target gear ratio"},
+    {"id": "MITSUBISHI_AT_2104_B1_RAW",       "path": "Transmission", "fmt": {"bix": 8,  "len": 8,  "max": 255,                           "unit": "scalar"  }, "name": "Transmission block 2104 byte 1, raw"},
+    {"id": "MITSUBISHI_AT_2104_B2_RAW",       "path": "Transmission", "fmt": {"bix": 16, "len": 8,  "max": 255,                           "unit": "scalar"  }, "name": "Transmission block 2104 byte 2, raw"},
+    {"id": "MITSUBISHI_AT_LINE_PRES",         "path": "Transmission", "fmt": {"bix": 24, "len": 8,  "max": 6.3,   "mul": 6.3, "div": 255, "unit": "unknown" }, "name": "Line pressure"},
+    {"id": "MITSUBISHI_AT_2104_B3_RAW",       "path": "Transmission", "fmt": {"bix": 24, "len": 8,  "max": 255,                           "unit": "scalar"  }, "name": "Transmission block 2104 byte 3, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "05"}, "freq": 1,
   "signals": [
     {"id": "MITSUBISHI_CVT_LU_SOLENOID_OUTPUT_MA",         "path": "Transmission", "fmt": {            "len": 16, "max": 65535, "unit": "milliamps" }, "name": "Lock-up solenoid output current"},
+    {"id": "MITSUBISHI_AT_2105_W0_RAW",                    "path": "Transmission", "fmt": {            "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 0, raw"},
+    {"id": "MITSUBISHI_AT_2105_W1_RAW",                    "path": "Transmission", "fmt": {"bix": 16,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 1, raw"},
+    {"id": "MITSUBISHI_AT_2105_W2_RAW",                    "path": "Transmission", "fmt": {"bix": 32,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 2, raw"},
     {"id": "MITSUBISHI_CVT_LU_SOLENOID_MONITOR_MA",        "path": "Transmission", "fmt": {"bix": 48,  "len": 16, "max": 65535, "unit": "milliamps" }, "name": "Lock-up solenoid monitor current"},
+    {"id": "MITSUBISHI_AT_2105_W3_RAW",                    "path": "Transmission", "fmt": {"bix": 48,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 3, raw"},
+    {"id": "MITSUBISHI_AT_2105_W4_RAW",                    "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 4, raw"},
+    {"id": "MITSUBISHI_AT_2105_W5_RAW",                    "path": "Transmission", "fmt": {"bix": 80,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 5, raw"},
+    {"id": "MITSUBISHI_AT_2105_W6_RAW",                    "path": "Transmission", "fmt": {"bix": 96,  "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 6, raw"},
     {"id": "MITSUBISHI_CVT_LU_SEL_CHANGEOVER_SOL_OUTPUT",  "path": "Transmission", "fmt": {"bix": 107, "len": 1,  "max": 1,     "unit": "offon"     }, "name": "Lock-up/select changeover solenoid output"},
-    {"id": "MITSUBISHI_CVT_LU_SEL_CHANGEOVER_SOL_MONITOR", "path": "Transmission", "fmt": {"bix": 115, "len": 1,  "max": 1,     "unit": "offon"     }, "name": "Lock-up/select changeover solenoid monitor"}
+    {"id": "MITSUBISHI_AT_2105_W7_RAW",                    "path": "Transmission", "fmt": {"bix": 112, "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 7, raw"},
+    {"id": "MITSUBISHI_CVT_LU_SEL_CHANGEOVER_SOL_MONITOR", "path": "Transmission", "fmt": {"bix": 115, "len": 1,  "max": 1,     "unit": "offon"     }, "name": "Lock-up/select changeover solenoid monitor"},
+    {"id": "MITSUBISHI_AT_2105_W8_RAW",                    "path": "Transmission", "fmt": {"bix": 128, "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 8, raw"},
+    {"id": "MITSUBISHI_AT_2105_W9_RAW",                    "path": "Transmission", "fmt": {"bix": 144, "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 9, raw"},
+    {"id": "MITSUBISHI_AT_2105_W10_RAW",                   "path": "Transmission", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 10, raw"},
+    {"id": "MITSUBISHI_AT_2105_W11_RAW",                   "path": "Transmission", "fmt": {"bix": 176, "len": 16, "max": 65535, "unit": "scalar"    }, "name": "Transmission block 2105 word 11, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "06"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_CVT_SELECTOR_DS",        "path": "Transmission", "fmt": {"bix": 3,  "len": 1, "max": 1,                       "unit": "offon"  }, "name": "Sport mode selected"},
-    {"id": "MITSUBISHI_CVT_SELECTOR_DS_7E1_06", "path": "Transmission", "fmt": {"bix": 12, "len": 1, "max": 1,                       "unit": "offon"  }, "name": "Paddle shift mode"},
-    {"id": "MITSUBISHI_CVT_GEAR_AT_NUMBER",     "path": "Transmission", "fmt": {"bix": 16, "len": 8, "max": 256, "min": 1, "add": 1, "unit": "scalar" }, "name": "Gear number"}
+    {"id": "MITSUBISHI_AT_2106_W0_RAW",         "path": "Transmission", "fmt": {            "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 0, raw"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_DS",        "path": "Transmission", "fmt": {"bix": 3,   "len": 1,  "max": 1,                         "unit": "offon"  }, "name": "Sport mode selected"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_DS_7E1_06", "path": "Transmission", "fmt": {"bix": 12,  "len": 1,  "max": 1,                         "unit": "offon"  }, "name": "Paddle shift mode"},
+    {"id": "MITSUBISHI_CVT_GEAR_AT_NUMBER",     "path": "Transmission", "fmt": {"bix": 16,  "len": 8,  "max": 256,   "min": 1, "add": 1, "unit": "scalar" }, "name": "Gear number"},
+    {"id": "MITSUBISHI_AT_2106_W1_RAW",         "path": "Transmission", "fmt": {"bix": 16,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 1, raw"},
+    {"id": "MITSUBISHI_AT_2106_W2_RAW",         "path": "Transmission", "fmt": {"bix": 32,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 2, raw"},
+    {"id": "MITSUBISHI_AT_2106_W3_RAW",         "path": "Transmission", "fmt": {"bix": 48,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 3, raw"},
+    {"id": "MITSUBISHI_AT_2106_W4_RAW",         "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 4, raw"},
+    {"id": "MITSUBISHI_AT_2106_W5_RAW",         "path": "Transmission", "fmt": {"bix": 80,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 5, raw"},
+    {"id": "MITSUBISHI_AT_2106_W6_RAW",         "path": "Transmission", "fmt": {"bix": 96,  "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 6, raw"},
+    {"id": "MITSUBISHI_AT_2106_W7_RAW",         "path": "Transmission", "fmt": {"bix": 112, "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 7, raw"},
+    {"id": "MITSUBISHI_AT_2106_W8_RAW",         "path": "Transmission", "fmt": {"bix": 128, "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 8, raw"},
+    {"id": "MITSUBISHI_AT_2106_W9_RAW",         "path": "Transmission", "fmt": {"bix": 144, "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 9, raw"},
+    {"id": "MITSUBISHI_AT_2106_W10_RAW",        "path": "Transmission", "fmt": {"bix": 160, "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 10, raw"},
+    {"id": "MITSUBISHI_AT_2106_W11_RAW",        "path": "Transmission", "fmt": {"bix": 176, "len": 16, "max": 65535,                     "unit": "scalar" }, "name": "Transmission block 2106 word 11, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "07"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_CVT_SELECTOR_D",       "path": "Transmission", "fmt": {           "len": 1, "max": 1, "unit": "offon" }, "name": "Drive selected"},
-    {"id": "MITSUBISHI_CVT_SELECTOR_N",       "path": "Transmission", "fmt": {"bix": 1,  "len": 1, "max": 1, "unit": "offon" }, "name": "Neutral selected"},
-    {"id": "MITSUBISHI_CVT_SELECTOR_R",       "path": "Transmission", "fmt": {"bix": 2,  "len": 1, "max": 1, "unit": "offon" }, "name": "Reverse selected"},
-    {"id": "MITSUBISHI_CVT_SELECTOR_P",       "path": "Transmission", "fmt": {"bix": 3,  "len": 1, "max": 1, "unit": "offon" }, "name": "Park selected"},
-    {"id": "MITSUBISHI_CVT_BRAKE",            "path": "Control",      "fmt": {"bix": 4,  "len": 1, "max": 1, "unit": "offon" }, "name": "Brake pedal"},
-    {"id": "MITSUBISHI_CVT_SELECTOR_L",       "path": "Transmission", "fmt": {"bix": 5,  "len": 1, "max": 1, "unit": "offon" }, "name": "Low selected"},
-    {"id": "MITSUBISHI_CVT_ACCELERATOR",      "path": "Transmission", "fmt": {"bix": 7,  "len": 1, "max": 1, "unit": "offon" }, "name": "Accelerator pedal"},
-    {"id": "MITSUBISHI_CVT_ASC_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 17, "len": 1, "max": 1, "unit": "offon" }, "name": "Stability control actuator signal"},
-    {"id": "MITSUBISHI_CVT_TCL_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 19, "len": 1, "max": 1, "unit": "offon" }, "name": "Traction control actuator signal"},
-    {"id": "MITSUBISHI_CVT_ABS_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 23, "len": 1, "max": 1, "unit": "offon" }, "name": "Anti-lock brake actuator signal"}
+    {"id": "MITSUBISHI_CVT_SELECTOR_D",       "path": "Transmission", "fmt": {            "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Drive selected"},
+    {"id": "MITSUBISHI_AT_2107_W0_RAW",       "path": "Transmission", "fmt": {            "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 0, raw"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_N",       "path": "Transmission", "fmt": {"bix": 1,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Neutral selected"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_R",       "path": "Transmission", "fmt": {"bix": 2,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Reverse selected"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_P",       "path": "Transmission", "fmt": {"bix": 3,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Park selected"},
+    {"id": "MITSUBISHI_CVT_BRAKE",            "path": "Control",      "fmt": {"bix": 4,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Brake pedal"},
+    {"id": "MITSUBISHI_CVT_SELECTOR_L",       "path": "Transmission", "fmt": {"bix": 5,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Low selected"},
+    {"id": "MITSUBISHI_CVT_ACCELERATOR",      "path": "Transmission", "fmt": {"bix": 7,   "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Accelerator pedal"},
+    {"id": "MITSUBISHI_AT_2107_W1_RAW",       "path": "Transmission", "fmt": {"bix": 16,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 1, raw"},
+    {"id": "MITSUBISHI_CVT_ASC_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 17,  "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Stability control actuator signal"},
+    {"id": "MITSUBISHI_CVT_TCL_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 19,  "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Traction control actuator signal"},
+    {"id": "MITSUBISHI_CVT_ABS_ACTUATOR_SIG", "path": "Transmission", "fmt": {"bix": 23,  "len": 1,  "max": 1,     "unit": "offon"  }, "name": "Anti-lock brake actuator signal"},
+    {"id": "MITSUBISHI_AT_2107_W2_RAW",       "path": "Transmission", "fmt": {"bix": 32,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 2, raw"},
+    {"id": "MITSUBISHI_AT_2107_W3_RAW",       "path": "Transmission", "fmt": {"bix": 48,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 3, raw"},
+    {"id": "MITSUBISHI_AT_2107_W4_RAW",       "path": "Transmission", "fmt": {"bix": 64,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 4, raw"},
+    {"id": "MITSUBISHI_AT_2107_W5_RAW",       "path": "Transmission", "fmt": {"bix": 80,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 5, raw"},
+    {"id": "MITSUBISHI_AT_2107_W6_RAW",       "path": "Transmission", "fmt": {"bix": 96,  "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 6, raw"},
+    {"id": "MITSUBISHI_AT_2107_W7_RAW",       "path": "Transmission", "fmt": {"bix": 112, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 7, raw"},
+    {"id": "MITSUBISHI_AT_2107_W8_RAW",       "path": "Transmission", "fmt": {"bix": 128, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 8, raw"},
+    {"id": "MITSUBISHI_AT_2107_W9_RAW",       "path": "Transmission", "fmt": {"bix": 144, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 9, raw"},
+    {"id": "MITSUBISHI_AT_2107_W10_RAW",      "path": "Transmission", "fmt": {"bix": 160, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 10, raw"},
+    {"id": "MITSUBISHI_AT_2107_W11_RAW",      "path": "Transmission", "fmt": {"bix": 176, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 11, raw"},
+    {"id": "MITSUBISHI_AT_2107_W12_RAW",      "path": "Transmission", "fmt": {"bix": 192, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 12, raw"},
+    {"id": "MITSUBISHI_AT_2107_W13_RAW",      "path": "Transmission", "fmt": {"bix": 208, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 13, raw"},
+    {"id": "MITSUBISHI_AT_2107_W14_RAW",      "path": "Transmission", "fmt": {"bix": 224, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 14, raw"},
+    {"id": "MITSUBISHI_AT_2107_W15_RAW",      "path": "Transmission", "fmt": {"bix": 240, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 15, raw"},
+    {"id": "MITSUBISHI_AT_2107_W16_RAW",      "path": "Transmission", "fmt": {"bix": 256, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 16, raw"},
+    {"id": "MITSUBISHI_AT_2107_W17_RAW",      "path": "Transmission", "fmt": {"bix": 272, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 17, raw"},
+    {"id": "MITSUBISHI_AT_2107_W18_RAW",      "path": "Transmission", "fmt": {"bix": 288, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Transmission block 2107 word 18, raw"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "fcm1": true, "dbg": true, "cmd": {"21": "10"}, "freq": 3600,
   "signals": [
@@ -793,12 +855,14 @@
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "A5"}, "freq": 5,
   "signals": [
-    {"id": "MITSUBISHI_CLUTCH_1_T", "path": "Transmission", "fmt": {           "len": 16, "max": 65485, "min": -50, "add": -50, "unit": "celsius" }, "name": "Clutch 1 temperature"},
-    {"id": "MITSUBISHI_CLUTCH_2_T", "path": "Transmission", "fmt": {"bix": 16, "len": 16, "max": 65485, "min": -50, "add": -50, "unit": "celsius" }, "name": "Clutch 2 temperature"}
+    {"id": "MITSUBISHI_CLUTCH_1_T",   "path": "Transmission", "fmt": {           "len": 16, "max": 65485,      "min": -50, "add": -50, "unit": "celsius" }, "name": "Clutch 1 temperature"},
+    {"id": "MITSUBISHI_7E1_21A5_RAW", "path": "Transmission", "fmt": {           "len": 32, "max": 4294967295,                         "unit": "scalar"  }, "name": "Transmission read 21A5, raw"},
+    {"id": "MITSUBISHI_CLUTCH_2_T",   "path": "Transmission", "fmt": {"bix": 16, "len": 16, "max": 65485,      "min": -50, "add": -50, "unit": "celsius" }, "name": "Clutch 2 temperature"}
   ]},
 { "hdr": "7E1", "rax": "7E9", "dbg": true, "cmd": {"21": "A6"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_CLUTCH_1_SLIP_AT_VSS", "path": "Transmission", "fmt": { "len": 16, "max": 65535, "unit": "rpm" }, "name": "Clutch 1 slip speed"}
+    {"id": "MITSUBISHI_CLUTCH_1_SLIP_AT_VSS", "path": "Transmission", "fmt": { "len": 16, "max": 65535,      "unit": "rpm"    }, "name": "Clutch 1 slip speed"},
+    {"id": "MITSUBISHI_7E1_21A6_RAW",         "path": "Transmission", "fmt": { "len": 32, "max": 4294967295, "unit": "scalar" }, "name": "Transmission read 21A6, raw"}
   ]},
 { "hdr": "7E2", "rax": "7EA", "fcm1": true, "dbg": true, "cmd": {"21": "03"}, "freq": 1,
   "signals": [
