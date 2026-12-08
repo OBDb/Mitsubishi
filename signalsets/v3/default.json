@@ -198,7 +198,7 @@
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E01"}, "freq": 30,
   "signals": [
-    {"id": "MITSUBISHI_ODO_743", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
+    {"id": "MITSUBISHI_ODO_743", "path": "Trips", "fmt": { "len": 24, "max": 16777215, "unit": "kilometers" }, "name": "Odometer"}
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "0E03"}, "freq": 1,
   "signals": [
@@ -226,7 +226,7 @@
   ]},
 { "hdr": "743", "rax": "763", "fcm1": true, "dbg": true, "cmd": {"22": "F40D"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_SPD_METER", "path": "Movement", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilometersPerHour" }, "name": "Speed meter", "suggestedMetric": "speed"}
+    {"id": "MITSUBISHI_SPD_METER", "path": "Movement", "fmt": { "len": 16, "max": 6553, "div": 10, "unit": "kilometersPerHour" }, "name": "Speed meter"}
   ]},
 { "hdr": "748", "rax": "768", "fcm1": true, "dbg": true, "cmd": {"22": "1002"}, "freq": 1,
   "signals": [
@@ -470,7 +470,7 @@
   ]},
 { "hdr": "784", "rax": "785", "fcm1": true, "dbg": true, "cmd": {"21": "54"}, "freq": 30,
   "signals": [
-    {"id": "MITSUBISHI_ODO_784", "path": "Trips", "fmt": {"bix": 24, "len": 16, "max": 1677696, "mul": 128, "div": 5, "unit": "kilometers" }, "name": "Odometer"}
+    {"id": "MITSUBISHI_ODO_784", "path": "Trips", "fmt": {"bix": 24, "len": 16, "max": 1677696, "mul": 128, "div": 5, "unit": "kilometers" }, "name": "Odometer", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "796", "rax": "797", "fcm1": true, "dbg": true, "cmd": {"21": "20"}, "freq": 0.25,
   "signals": [
@@ -1012,7 +1012,7 @@
   ]},
 { "hdr": "DA15", "rax": "15", "dbg": true, "cmd": {"22": "4534"}, "freq": 5,
   "signals": [
-    {"id": "MITSUBISHI_OIL_T", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Oil temperature"}
+    {"id": "MITSUBISHI_OIL_T", "path": "Engine", "fmt": { "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Oil temperature", "suggestedMetric": "engineOilTemperature"}
   ]},
 { "hdr": "DA15", "rax": "15", "dbg": true, "cmd": {"22": "4535"}, "freq": 1,
   "signals": [
@@ -1048,7 +1048,8 @@
   ]},
 { "hdr": "DA18", "rax": "18", "dbg": true, "cmd": {"22": "111F"}, "freq": 5,
   "signals": [
-    {"id": "MITSUBISHI_CROSS_EOT", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Engine oil temperature"}
+    {"id": "MITSUBISHI_CROSS_EOT", "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Engine oil temperature", "suggestedMetric": "engineOilTemperature"},
+    {"id": "MITSUBISHI_EOT",       "path": "Engine", "fmt": { "len": 8, "max": 205, "min": -50, "add": -50, "unit": "celsius" }, "name": "Engine oil temperature"}
   ]},
 { "hdr": "DA18", "rax": "18", "dbg": true, "cmd": {"22": "1207"}, "freq": 1,
   "signals": [
@@ -1080,7 +1081,7 @@
   ]},
 { "hdr": "DA18", "rax": "18", "dbg": true, "cmd": {"22": "150D"}, "freq": 0.25,
   "signals": [
-    {"id": "MITSUBISHI_RPM_DA18",            "path": "Movement", "fmt": {           "len": 16, "max": 8191,               "div": 8,              "unit": "rpm"          }, "name": "Engine speed"},
+    {"id": "MITSUBISHI_RPM_DA18",            "path": "Movement", "fmt": {           "len": 16, "max": 8191,               "div": 8,              "unit": "rpm"          }, "name": "Engine speed",          "suggestedMetric": "engineSpeed"},
     {"id": "MITSUBISHI_THROTTLE_PEDAL_SENS", "path": "Engine",   "fmt": {"bix": 16, "len": 16, "max": 8191,               "div": 8,              "unit": "percent"      }, "name": "Throttle pedal sensor"},
     {"id": "MITSUBISHI_STATIC_ENG_TQ",       "path": "Engine",   "fmt": {"bix": 32, "len": 16, "max": 32367, "min": -400, "div": 2, "add": -400, "unit": "newtonMeters" }, "name": "Static engine torque"}
   ]},
@@ -1090,7 +1091,7 @@
     {"id": "MITSUBISHI_OUTPUT_SHFT_SPD", "path": "Movement",     "fmt": {"bix": 24, "len": 16, "max": 32767,                        "div": 2,             "unit": "rpm"               }, "name": "Output shaft speed"},
     {"id": "MITSUBISHI_ATF_T_PIPE",      "path": "Transmission", "fmt": {"bix": 40, "len": 8,  "max": 205,   "min": -50,                      "add": -50, "unit": "celsius"           }, "name": "Transmission fluid temperature, pipe"},
     {"id": "MITSUBISHI_ATF_T_PAN",       "path": "Transmission", "fmt": {"bix": 48, "len": 8,  "max": 205,   "min": -50,                      "add": -50, "unit": "celsius"           }, "name": "Transmission fluid temperature, pan"},
-    {"id": "MITSUBISHI_VSS",             "path": "Movement",     "fmt": {"bix": 56, "len": 8,  "max": 714,               "mul": 14, "div": 5,             "unit": "kilometersPerHour" }, "name": "Vehicle speed"},
+    {"id": "MITSUBISHI_VSS",             "path": "Movement",     "fmt": {"bix": 56, "len": 8,  "max": 714,               "mul": 14, "div": 5,             "unit": "kilometersPerHour" }, "name": "Vehicle speed",                        "suggestedMetric": "speed"},
     {"id": "MITSUBISHI_GEAR",            "path": "Transmission", "fmt": {"bix": 72, "len": 8,  "max": 255,                                                "unit": "scalar"            }, "name": "Gear"}
   ]},
 { "hdr": "DA18", "rax": "18", "dbg": true, "cmd": {"22": "150F"}, "freq": 1,
